@@ -1,0 +1,46 @@
+# Genererad av tools/gen_container_manifest.py ur config/**/*.yaml; pisces ar manuell.
+# Sif-namnen foljer CGU:s offline-cache-konvention (org__image_tag).
+# Pisces har ingen registerkalla: en handbyggd Singularity-image (produktion v0.2.2
+# pekar pa samma .simg). build_containers.sh kopierar den, bygger den inte.
+# Kor om verktyget nar config andras; CI kontrollerar med --check.
+
+containers:
+  arriba:
+    source: docker://hydragenetics/arriba:2.3.0
+    sif: hydragenetics__arriba_2.3.0.sif
+  common:
+    source: docker://hydragenetics/common:1.11.1
+    sif: hydragenetics__common_1.11.1.sif
+  fastp:
+    source: docker://hydragenetics/fastp:0.20.1
+    sif: hydragenetics__fastp_0.20.1.sif
+  fastqc:
+    source: docker://hydragenetics/fastqc:0.11.9
+    sif: hydragenetics__fastqc_0.11.9.sif
+  fusioncatcher:
+    source: docker://hydragenetics/fusioncatcher:1.33
+    sif: hydragenetics__fusioncatcher_1.33.sif
+  imagemagick:
+    source: docker://dpokidov/imagemagick:7.1.0-47-ubuntu
+    sif: dpokidov__imagemagick_7.1.0-47-ubuntu.sif
+  mosdepth:
+    source: docker://hydragenetics/mosdepth:0.3.2
+    sif: hydragenetics__mosdepth_0.3.2.sif
+  multiqc:
+    source: docker://hydragenetics/multiqc:1.27.1
+    sif: hydragenetics__multiqc_1.27.1.sif
+  pisces:
+    source: /projects/wp2/nobackup/Twist_Myeloid/Containers/Pisces-5.2.11.simg
+    sif: Pisces-5.2.11.sif
+  rseqc:
+    source: docker://hydragenetics/rseqc:4.0.0
+    sif: hydragenetics__rseqc_4.0.0.sif
+  star:
+    source: docker://hydragenetics/star:2.7.10a
+    sif: hydragenetics__star_2.7.10a.sif
+  star-fusion:
+    source: docker://hydragenetics/star-fusion:1.10.1
+    sif: hydragenetics__star-fusion_1.10.1.sif
+  vt:
+    source: docker://hydragenetics/vt:2015.11.10
+    sif: hydragenetics__vt_2015.11.10.sif

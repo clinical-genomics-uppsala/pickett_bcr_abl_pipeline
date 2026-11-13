@@ -12,7 +12,7 @@ package_version=""
 output_dir="$(pwd)/build-output"
 work_dir="${TMPDIR:-/tmp}"
 python_version="3.9"
-container_source="/projects/bin/wp2_abl/apptainer_cache"
+container_source="/projects/cgu/library/containers"
 threads="${SLURM_CPUS_PER_TASK:-$(nproc 2>/dev/null || echo 1)}"
 keep_build=false
 
@@ -31,8 +31,9 @@ Options:
   --output-dir DIR           Artifact directory. Default: ./build-output.
   --work-dir DIR             Disk used for the temporary build tree and caches.
                              Default: TMPDIR, or /tmp if TMPDIR is unset.
-  --container-cache DIR      Working Marvin container cache.
-                             Default: /projects/bin/wp2_abl/apptainer_cache.
+  --container-cache DIR      CGU container library holding the sif files named in
+                             config.yaml ({{CONTAINER_DIR}}/<org__image_tag>.sif).
+                             Default: /projects/cgu/library/containers.
   --python-version VERSION   Conda Python version. Default: 3.9.
   --threads N                Threads used to compress the final archive.
                              Default: SLURM_CPUS_PER_TASK, or all cores
@@ -333,7 +334,7 @@ def visit(value):
         for child in value:
             visit(child)
     elif isinstance(value, str):
-        for match in re.findall(r"\{\{APPTAINER_CACHE\}\}/([^\s\"']+)", value):
+        for match in re.findall(r"\{\{CONTAINER_DIR\}\}/([^\s\"']+)", value):
             names.add(match)
 
 visit(config)

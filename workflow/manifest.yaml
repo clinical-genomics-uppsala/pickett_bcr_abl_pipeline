@@ -14,7 +14,14 @@ layout:
   local_rules_dir: workflow/rules
   local_scripts_dir: workflow/scripts
   schemas_dir: workflow/schemas
+  container_manifest: containers/manifest.yaml
   report: report/workflow.rst
+
+site:
+  sites:
+    - marvin
+    - miarka
+  site_config_pattern: config/site_configs/site_config_{site}.yaml
 
 rule_groups:
   common: workflow/rules/common.smk
@@ -53,6 +60,9 @@ harmonization_notes:
   - Keep output manifest and generated copy-rule logic in workflow/rules/results.smk.
   - Background generation is a real second entrypoint and should stay documented.
   - sample_order_for_multiqc.py overlaps with sample_order_multiqc.py naming in other pipelines.
+  - Containers are {{CONTAINER_DIR}}/<org__image_tag>.sif (D10); containers/manifest.yaml is the source of truth.
+  - Pisces has no registry source (hand-built image, copied by build_containers.sh, not built).
+  - build/ still delivers the sif files in a package-internal apptainer_cache/ directory; moving that delivery to the CGU library is phase 3/4.
 
 # Hur pipelinen startas av den gemensamma launchern
 # (pipeline_start_scripts/tools/launch.py, DECISIONS.md D13). Klusterfakta -

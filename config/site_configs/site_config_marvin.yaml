@@ -1,4 +1,6 @@
-# Marvin site config for runtime paths and local tool locations.
+# Marvin - klusterspecifika sokvagar (D7).
 REFERENCE_DATA: /projects/bin/wp2_abl/design_and_ref_files/pickett
-APPTAINER_CACHE: /projects/bin/wp2_abl/apptainer_cache
+CONTAINER_DIR: /projects/cgu/library/containers
+
+# Delad klon av hydra-genetics-modulerna med alla taggar (D9: inget nat under korning).
 hydra_local_path: /projects/bin/wp2_abl/hydra-genetics

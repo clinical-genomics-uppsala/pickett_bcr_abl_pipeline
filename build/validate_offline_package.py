@@ -127,7 +127,7 @@ def main():
 
     context = {
         "REFERENCE_DATA": str(pickett_references),
-        "APPTAINER_CACHE": str(container_root),
+        "CONTAINER_DIR": str(container_root),
         "PATH_TO_REPO": str(root / args.version),
         "CONFIG_DIR": str(pipeline / "config"),
         "ANNOTATIONS": str(pipeline / "config/annotations_hg19"),

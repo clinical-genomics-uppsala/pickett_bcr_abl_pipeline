@@ -1,4 +1,6 @@
-# Miarka site config for runtime paths and local tool locations.
+# Miarka - klusterspecifika sokvagar (D7).
 REFERENCE_DATA: /proj/ngi2024001/nobackup/bin/wp2_abl/design_and_ref_files/pickett
-APPTAINER_CACHE: /proj/ngi2024001/nobackup/bin/wp2_abl/apptainer_cache
+CONTAINER_DIR: /proj/ngi2024001/nobackup/cgu/library/containers
+
+# Delad klon av hydra-genetics-modulerna med alla taggar (D9: inget nat under korning).
 hydra_local_path: /proj/ngi2024001/nobackup/bin/wp2_abl/hydra-genetics
