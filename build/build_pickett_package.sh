@@ -12,7 +12,7 @@ package_version=""
 output_dir="$(pwd)/build-output"
 work_dir="${TMPDIR:-/tmp}"
 python_version="3.9"
-container_source="/projects/bin/wp2_abl/apptainer_cache"
+container_source="/beegfs-storage/projects/wp2/nobackup/picket_miarka_files/pickett_bcr_abl_pipeline/build/pickett_bcr_abl_pipeline/apptainer_cache"
 threads="${SLURM_CPUS_PER_TASK:-$(nproc 2>/dev/null || echo 1)}"
 keep_build=false
 
@@ -32,7 +32,8 @@ Options:
   --work-dir DIR             Disk used for the temporary build tree and caches.
                              Default: TMPDIR, or /tmp if TMPDIR is unset.
   --container-cache DIR      Working Marvin container cache.
-                             Default: /projects/bin/wp2_abl/apptainer_cache.
+                             Default:
+                             /beegfs-storage/projects/wp2/nobackup/picket_miarka_files/pickett_bcr_abl_pipeline/build/pickett_bcr_abl_pipeline/apptainer_cache
   --python-version VERSION   Conda Python version. Default: 3.9.
   --threads N                Threads used to compress the final archive.
                              Default: SLURM_CPUS_PER_TASK, or all cores
