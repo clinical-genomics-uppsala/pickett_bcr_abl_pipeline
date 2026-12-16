@@ -67,6 +67,8 @@ def main():
         pipeline / "workflow/Snakefile",
         pipeline / "profiles/marvin/config.yaml",
         pipeline / "profiles/miarka/config.yaml",
+        pipeline / "profiles/berk/config.yaml",
+        pipeline / "config/site_configs/site_config_berk.yaml",
         root / args.version / "venv_pickett/bin/hydra-genetics",
         root / args.version / "venv_pickett/bin/snakemake",
         root / "snakemake-profiles/config.yaml",
@@ -86,7 +88,7 @@ def main():
             f"config PIPELINE_VERSION is {config.get('PIPELINE_VERSION')}, expected {args.version}",
         )
 
-    for site in ("marvin", "miarka"):
+    for site in ("marvin", "miarka", "berk"):
         profile = yaml.safe_load(
             (pipeline / "profiles" / site / "config.yaml").read_text()
         )

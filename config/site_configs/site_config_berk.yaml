@@ -1,0 +1,5 @@
+# Berk site config for runtime paths and local tool locations.
+# The Berk start script rewrites this root when --bin-path points elsewhere.
+REFERENCE_DATA: /berkscale/cgu/bin/pipelines/wp2_abl/design_and_ref_files/pickett
+APPTAINER_CACHE: /berkscale/cgu/bin/pipelines/wp2_abl/apptainer_cache
+hydra_local_path: /berkscale/cgu/bin/pipelines/wp2_abl/hydra-genetics
