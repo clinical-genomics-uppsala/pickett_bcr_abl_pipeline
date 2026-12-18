@@ -1,0 +1,15 @@
+# Berk has no Slurm account and no "core" partition, so the partition is set
+# here instead of taken from resources.yaml. /tmp in the containers is the
+# shared Pickett tmp folder, which the Berk start script creates.
+jobs: 100
+keep-going: true
+restart-times: 1
+rerun-incomplete: true
+max-jobs-per-second: 100
+max-status-checks-per-second: 100
+use-singularity: true
+drmaa: "-N 1-1 --partition=cpu_high -t {resources.time} -n {resources.threads} --mem={resources.mem_mb} --mem-per-cpu={resources.mem_per_cpu} -J {rule} -e slurm/{rule}_%j.err -o slurm/{rule}_%j.out"
+drmaa-log-dir: slurm
+singularity-args: "--cleanenv -B /berkscale/cgu -B /berkscale/cgu/tmp/wp2_abl_tmp:/tmp"
+singularity-prefix: "/berkscale/cgu/bin/pipelines/wp2_abl/apptainer_cache/"
+wrapper-prefix: "git+file:///berkscale/cgu/bin/pipelines/wp2_abl/snakemake-wrappers/"
